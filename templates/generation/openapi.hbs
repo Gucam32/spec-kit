@@ -1,0 +1,166 @@
+openapi: 3.0.3
+info:
+  title: {{frontmatter.title}}
+  version: {{frontmatter.version}}
+  description: |
+    {{stripMarkdown sections.overview}}
+  contact:
+    name: {{frontmatter.author}}
+  license:
+    name: MIT
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+  - url: https://staging-api.example.com/v1
+    description: Staging server
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+{{#each dataModels}}
+    {{name}}:
+      {{#if description}}
+      description: {{description}}
+      {{/if}}
+      type: object
+      {{#if properties}}
+      properties:
+        {{#each properties}}
+        {{@key}}:
+          {{#if type}}type: {{type}}{{/if}}
+          {{#if format}}format: {{format}}{{/if}}
+          {{#if description}}description: {{description}}{{/if}}
+          {{#if enum}}enum: {{json this.enum}}{{/if}}
+          {{#if minimum}}minimum: {{minimum}}{{/if}}
+          {{#if maximum}}maximum: {{maximum}}{{/if}}
+          {{#if minLength}}minLength: {{minLength}}{{/if}}
+          {{#if maxLength}}maxLength: {{maxLength}}{{/if}}
+          {{#if pattern}}pattern: {{pattern}}{{/if}}
+          {{#if items}}items: {{json items}}{{/if}}
+          {{#if required}}required: {{json required}}{{/if}}
+        {{/each}}
+      {{/if}}
+      {{#if required}}
+      required: {{json required}}
+      {{/if}}
+
+{{/each}}
+
+  responses:
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    RateLimited:
+      description: Rate limited
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+paths:
+{{#each endpoints}}
+  {{path}}:
+    {{method | lower}}:
+      summary: {{description}}
+      operationId: {{method | lower}}{{path | camelCase}}
+      {{#if tags}}
+      tags: {{json tags}}
+      {{/if}}
+      {{#if parameters}}
+      parameters:
+        {{#each parameters}}
+        - name: {{name}}
+          in: {{in}}
+          {{#if required}}required: true{{/if}}
+          {{#if schema}}schema: {{json schema}}{{/if}}
+          {{#if description}}description: {{description}}{{/if}}
+        {{/each}}
+      {{/if}}
+      {{#if requestBody}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              {{#if $root.dataModels}}
+              $ref: '#/components/schemas/{{requestBody}}'
+              {{else}}
+              type: object
+              {{/if}}
+      {{/if}}
+      responses:
+        '200':
+          description: Successful response
+          {{#if responseSchema}}
+          content:
+            application/json:
+              schema:
+                {{#if $root.dataModels}}
+                $ref: '#/components/schemas/{{responseSchema}}'
+                {{else}}
+                type: object
+                {{/if}}
+          {{/if}}
+        '201':
+          description: Created
+          {{#if responseSchema}}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/{{responseSchema}}'
+          {{/if}}
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+{{/each}}

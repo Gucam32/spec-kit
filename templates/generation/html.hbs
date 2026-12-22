@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{frontmatter.title}} ({{frontmatter.id}})</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: #1e293b;
+            background: #ffffff;
+        }
+        .header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+        .meta-item {
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+        .meta-label { font-weight: 600; color: #334155; }
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #0f172a; }
+        h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #1e293b; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
+        h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #334155; }
+        code { background: #f1f5f9; padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.875em; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 1.5rem; border-radius: 8px; overflow-x: auto; }
+        pre code { background: none; padding: 0; color: inherit; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 600; }
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-draft { background: #fef3c7; color: #92400e; }
+        .status-review { background: #dbeafe; color: #1e40af; }
+        .status-approved { background: #dcfce7; color: #166534; }
+        .status-implemented { background: #bbf7d0; color: #15803d; }
+        .status-deprecated { background: #fee2e2; color: #991b1b; }
+        .status-superseded { background: #fecaca; color: #991b1b; }
+        .toc {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .toc h3 { margin-top: 0; margin-bottom: 1rem; font-size: 1rem; }
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { margin: 0.25rem 0; }
+        .toc a { color: #3b82f6; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{frontmatter.title}}</h1>
+        <div class="meta">
+            <span class="meta-item"><span class="meta-label">ID:</span> {{frontmatter.id}}</span>
+            <span class="meta-item"><span class="meta-label">Type:</span> {{frontmatter.type}}</span>
+            <span class="meta-item"><span class="meta-label">Version:</span> {{frontmatter.version}}</span>
+            <span class="meta-item"><span class="meta-label">Status:</span> <span class="status-badge status-{{frontmatter.status}}">{{frontmatter.status}}</span></span>
+            <span class="meta-item"><span class="meta-label">Author:</span> {{frontmatter.author}}</span>
+            <span class="meta-item"><span class="meta-label">Updated:</span> {{frontmatter.updated}}</span>
+        </div>
+    </div>
+
+    {{#if sections.overview}}
+    <section>
+        {{#if sections.overview}}
+        <h2>Overview</h2>
+        {{{sections.overview}}}
+        {{/if}}
+    </section>
+    {{/if}}
+
+    {{#if sections.context}}
+    <section>
+        <h2>Context</h2>
+        {{{sections.context}}}
+    </section>
+    {{/if}}
+
+    {{#if sections.requirements}}
+    <section>
+        <h2>Requirements</h2>
+        {{{sections.requirements}}}
+    </section>
+    {{/if}}
+
+    {{#if sections.design}}
+    <section>
+        <h2>Design</h2>
+        {{{sections.design}}}
+    </section>
+    {{/if}}
+
+    {{#if sections.endpoints}}
+    <section>
+        <h2>API Endpoints</h2>
+        {{#each sections.endpoints}}
+        <h3>{{method}} {{path}}</h3>
+        <p>{{description}}</p>
+        {{/each}}
+    </section>
+    {{/if}}
+
+    {{#if sections.data_models}}
+    <section>
+        <h2>Data Models</h2>
+        {{#each sections.data_models}}
+        <h3>{{name}}</h3>
+        <pre><code>{{json this}}</code></pre>
+        {{/each}}
+    </section>
+    {{/if}}
+
+    {{#if sections.security}}
+    <section>
+        <h2>Security Considerations</h2>
+        {{{sections.security}}}
+    </section>
+    {{/if}}
+
+    {{#if sections.testing}}
+    <section>
+        <h2>Testing</h2>
+        {{{sections.testing}}}
+    </section>
+    {{/if}}
+
+    {{#if sections.open_questions}}
+    <section>
+        <h2>Open Questions</h2>
+        {{{sections.open_questions}}}
+    </section>
+    {{/if}}
+
+    <div class="footer">
+        <p>Generated from specification <strong>{{frontmatter.id}}</strong> v{{frontmatter.version}}</p>
+        <p>Last updated: {{frontmatter.updated}} by {{frontmatter.author}}</p>
+    </div>
+</body>
+</html>

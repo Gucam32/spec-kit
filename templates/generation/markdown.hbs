@@ -1,0 +1,56 @@
+---
+{{yaml frontmatter}}
+---
+
+# {{frontmatter.title}}
+
+{{#if sections.overview}}
+{{{sections.overview}}}
+{{/if}}
+
+{{#if sections.context}}
+## Context
+{{{sections.context}}}
+{{/if}}
+
+{{#if sections.requirements}}
+## Requirements
+{{{sections.requirements}}}
+{{/if}}
+
+{{#if sections.design}}
+## Design
+{{{sections.design}}}
+{{/if}}
+
+{{#if sections.api_integration}}
+## API Integration
+{{{sections.api_integration}}}
+{{/if}}
+
+{{#if sections.security}}
+## Security Considerations
+{{{sections.security}}}
+{{/if}}
+
+{{#if sections.testing}}
+## Testing
+{{{sections.testing}}}
+{{/if}}
+
+{{#if sections.rollout_plan}}
+## Rollout Plan
+{{{sections.rollout_plan}}}
+{{/if}}
+
+{{#if sections.open_questions}}
+## Open Questions
+{{{sections.open_questions}}}
+{{/if}}
+
+## Changelog
+{{#if sections.changelog}}
+{{{sections.changelog}}}
+{{else}}
+- {{frontmatter.version}} ({{frontmatter.updated}}): Current version
+{{/if}}

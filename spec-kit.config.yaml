@@ -1,0 +1,145 @@
+project:
+  name: "Spec Kit Project"
+  repository: "https://github.com/your-org/spec-kit-project"
+  spec_directory: "specs"
+  template_directory: "templates"
+  scripts_directory: "scripts"
+  checklists_directory: "checklists"
+
+validation:
+  required_frontmatter:
+    - id
+    - title
+    - type
+    - status
+    - version
+    - author
+    - created
+  required_sections:
+    feature: [overview, requirements, testing]
+    api: [overview, endpoints, data-models, security]
+    architecture: [context, decision, consequences]
+    process: [purpose, scope, process-flow]
+    data: [overview, entities, relationships]
+    security: [overview, threat-model, security-requirements]
+  max_line_length: 120
+  forbidden_patterns:
+    - "TODO:"
+    - "FIXME:"
+    - "XXX:"
+    - "TBD:"
+  id_pattern: "^(SPEC|ADR)-\\d{3,}-.+$"
+  date_format: "YYYY-MM-DD"
+
+linking:
+  auto_link: true
+  validate_on_commit: true
+  generate_graph: true
+  link_types:
+    - depends
+    - implements
+    - supersedes
+    - related
+
+generation:
+  default_output: "markdown"
+  templates:
+    markdown: "templates/generation/markdown.hbs"
+    html: "templates/generation/html.hbs"
+    openapi: "templates/generation/openapi.hbs"
+    asyncapi: "templates/generation/asyncapi.hbs"
+    mermaid: "templates/generation/mermaid.hbs"
+    dot: "templates/generation/dot.hbs"
+  code_targets:
+    - python-fastapi
+    - typescript-express
+    - go-gin
+    - java-spring
+    - rust-rocket
+
+review:
+  required_reviewers: 2
+  checklists:
+    - name: "default"
+      file: "checklists/default.md"
+    - name: "api-design"
+      file: "checklists/api-design.md"
+    - name: "security"
+      file: "checklists/security.md"
+  auto_assign: true
+  github_integration: true
+
+sync:
+  code_directories:
+    - "src"
+    - "tests"
+    - "lib"
+  annotation_patterns:
+    - "@spec:"
+    - "@implements:"
+    - "@endpoint:"
+    - "@field:"
+    - "@requirement:"
+  protected_regions:
+    start: "// SPEC-SYNC:PROTECTED-START"
+    end: "// SPEC-SYNC:PROTECTED-END"
+  preserve_custom_code: true
+  generate_tests: true
+  test_patterns:
+    - "*.test.ts"
+    - "*_test.go"
+    - "*_test.py"
+    - "*Test.java"
+
+docs:
+  output_dir: "./docs"
+  theme: "default"
+  format: "html"
+  include_drafts: false
+  generate_api_reference: true
+  site:
+    title: "Project Specifications"
+    description: "Technical specifications and architecture decisions"
+    logo: "assets/logo.png"
+    favicon: "assets/favicon.ico"
+    repository_url: "https://github.com/your-org/spec-kit-project"
+    edit_uri: "blob/main/specs/"
+  navigation:
+    groups:
+      - name: "API Specifications"
+        type: "api"
+        statuses: ["approved", "implemented"]
+      - name: "Feature Specifications"
+        type: "feature"
+      - name: "Architecture Decisions"
+        type: "architecture"
+      - name: "Process Documentation"
+        type: "process"
+      - name: "Data Models"
+        type: "data"
+      - name: "Security"
+        type: "security"
+  api_reference:
+    group_by: "spec"
+    show_examples: true
+    show_schemas: true
+  theme_options:
+    primary_color: "#2563eb"
+    secondary_color: "#64748b"
+    dark_mode: true
+    sidebar_width: "280px"
+
+index:
+  output_file: ".spec-index.json"
+  formats: ["json", "graphql"]
+  watch: false
+
+migration:
+  backup_dir: ".spec-backups"
+  default_transforms:
+    - "version-bump"
+    - "frontmatter-normalize"
+    - "tags-to-array"
+    - "add-missing-fields"
+    - "status-migrate"
+    - "link-normalize"

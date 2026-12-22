@@ -1,0 +1,43 @@
+{
+  "name": "spec-kit",
+  "version": "1.0.0",
+  "description": "Specification-driven development toolkit",
+  "main": "index.js",
+  "scripts": {
+    "spec:init": "node scripts/spec-init.js",
+    "spec:create": "node scripts/spec-create.js",
+    "spec:validate": "node scripts/spec-validate.js",
+    "spec:link": "node scripts/spec-link.js",
+    "spec:generate": "node scripts/spec-generate.js",
+    "spec:review": "node scripts/spec-review.js",
+    "spec:sync": "node scripts/spec-sync.js",
+    "spec:index": "node scripts/spec-index.js",
+    "spec:migrate": "node scripts/spec-migrate.js",
+    "spec:docs": "node scripts/spec-docs.js",
+    "spec:all": "npm run spec:validate -- --all && npm run spec:index -- --rebuild && npm run spec:docs"
+  },
+  "keywords": [
+    "specification",
+    "documentation",
+    "api",
+    "architecture",
+    "spec-driven"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "glob": "^10.3.10",
+    "handlebars": "^4.7.8",
+    "js-yaml": "^4.1.0",
+    "marked": "^11.1.1"
+  },
+  "devDependencies": {
+    "@octokit/rest": "^20.0.2",
+    "chokidar": "^3.5.3",
+    "express": "^4.18.2",
+    "puppeteer": "^21.5.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
